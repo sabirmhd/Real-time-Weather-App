@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="main.css">
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <div id="weather-background" class="weather-bg clear"></div>
+    <header class="header">
+      <h1 class="logo"><i class="fas fa-cloud-sun text-blue-400 mr-2"></i> Weather<span class="font-semibold text-blue-400">App</span></h1>
+      <div class="header-buttons">
+        <button id="unit-btn" class="glass-button">
+          <i class="fas fa-temperature-low mr-2"></i> °C
+        </button>
+        <button id="loc-btn" class="glass-button">
+          <i class="fas fa-location-crosshairs mr-2"></i> My Location
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- Search -->
+      <form id="search-form" autocomplete="off">
+        <div class="search-container">
+          <div class="search-icon">
+            <i class="fas fa-search text-gray-400"></i>
+          </div>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Search for a city..."
+            class="search-input"
+          />
+        </div>
+        <button type="submit" class="search-button">
+          <i class="fas fa-search mr-2"></i> Search
+        </button>
+      </form>
+
+      <!-- Current weather -->
+      <section class="weather-card">
+        <h2 id="place" class="place-name">—</h2>
+        <div class="weather-icon-container">
+          <img id="current-icon" src="" alt="" class="weather-icon" />
+        </div>
+        <p id="desc" class="weather-description">—</p>
+        <p id="temp" class="temperature">—</p>
+        <div id="meta" class="weather-meta">
+          <div class="meta-item">
+            <i class="fas fa-wind mr-2"></i> <span id="wind-speed">—</span>
+          </div>
+          <div class="meta-item">
+            <i class="fas fa-tint mr-2"></i> <span id="humidity">—</span>
+          </div>
+          <div class="meta-item">
+            <i class="fas fa-compress-alt mr-2"></i> <span id="pressure">—</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hourly forecast -->
+      <section class="forecast-card">
+        <h3 class="forecast-title">
+          <i class="fas fa-clock mr-2 text-blue-400"></i> Hourly Forecast
+        </h3>
+        <div id="hourly" class="hourly-forecast">
+          <!-- hourly items will be injected -->
+        </div>
+      </section>
+
+      <!-- Daily forecast -->
+      <section class="forecast-card">
+        <h3 class="forecast-title">
+          <i class="fas fa-calendar-day mr-2 text-blue-400"></i> 5-Day Forecast
+        </h3>
+        <div id="daily" class="daily-forecast">
+          <!-- daily items will be injected -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Toast -->
+    <div id="toast" class="toast">
+      <i class="fas fa-exclamation-circle mr-2"></i>
+      <span></span>
+    </div>
+  </body>
+</html>
